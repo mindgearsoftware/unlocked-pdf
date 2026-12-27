@@ -44,7 +44,7 @@ npm run build      # static site in dist/
 `dist/` is a static site that any file host can serve under `/unlocked/`. The server must send `.wasm` files as
 `application/wasm`.
 
-The Android app (Capacitor) is built with `npm run build:app` and then Gradle in `android/`; it needs the Android SDK.
+An Android build (Capacitor) is in progress in `android/` and has not been released yet. To try it, run `npm run build:app` and then Gradle in `android/`; it needs the Android SDK.
 `app.config.json` holds the app's name, id, and Google's test ad units. You need your own signing key for a release build.
 
 End-to-end tests run in Chrome with Playwright, for example `node e2e/unlocked.mjs dist <screenshots folder> <where to write the sample PDF>`

@@ -4,8 +4,8 @@ Bug reports, ideas and pull requests are welcome.
 
 ## Reporting a bug
 
-Open an issue with the bug template. Say what you did, what you expected and what happened, plus your browser or
-Android version. If a specific PDF triggers the bug, attach it only if it contains nothing private; a small file
+Open an issue with the bug template. Say what you did, what you expected and what happened, plus your browser and
+its version. If a specific PDF triggers the bug, attach it only if it contains nothing private; a small file
 that reproduces the problem is best.
 
 Security problems go by e-mail, not in public issues: see `SECURITY.md`.
