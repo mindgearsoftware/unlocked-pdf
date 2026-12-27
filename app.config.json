@@ -1,0 +1,22 @@
+{
+  "_comment": "Android app settings in one place (read by src/config.ts, capacitor.config.ts and android/app/build.gradle). The ad ids are Google's TEST units; put the real ones in real* and set useReal only for a release build. Every feature is free; the subscription only removes the ads.",
+  "name": "Palimpsest",
+  "appId": "com.mindgearsoftware.pdf",
+  "admob": {
+    "appId": "ca-app-pub-3940256099942544~3347511713",
+    "bannerId": "ca-app-pub-3940256099942544/9214589741",
+    "interstitialId": "ca-app-pub-3940256099942544/1033173712",
+    "appOpenId": "ca-app-pub-3940256099942544/9257395921",
+    "realAppId": "ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY",
+    "realBannerId": "ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ",
+    "realInterstitialId": "ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII",
+    "realAppOpenId": "ca-app-pub-XXXXXXXXXXXXXXXX/OOOOOOOOOO",
+    "useReal": false
+  },
+  "billing": {
+    "productId": "noads_monthly",
+    "basePlanId": "monthly",
+    "priceFallback": "7 RON",
+    "debugFake": true
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#170F09</color>
+    <color name="wood">#170F09</color>
+    <color name="brass">#C9A35A</color>
+    <bool name="lightBars">false</bool>
+</resources>

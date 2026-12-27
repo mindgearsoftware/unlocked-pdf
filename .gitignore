@@ -1,0 +1,48 @@
+# dependencies and build output
+node_modules/
+dist/
+dist-app/
+*.tsbuildinfo
+
+# Android build output and local settings
+android/build/
+android/app/build/
+.gradle/
+android/.gradle/
+android/.kotlin/
+android/.idea/
+local.properties
+
+# signing keys and certificates: never commit these
+*.jks
+*.keystore
+key.properties
+keystore.properties
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+google-services.json
+
+# secrets and local environment
+.env
+.env.*
+
+# deploy configuration stays private
+deploy/
+deploy.*
+
+# working files that are not part of the code
+capturi-unlocked/
+machete/
+texte-unlocked.md
+
+# OS and editor files
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+*.log

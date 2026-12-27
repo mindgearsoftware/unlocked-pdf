@@ -1,0 +1,153 @@
+/* The site's look: ivory paper, ink, one muted gold accent. Fine lines, lots of air, nothing loud. */
+:root {
+  --paper: #f6f3ec;
+  --paper-2: #efeae0;
+  --card: #fffdf8;
+  --ink: #16130f;
+  --ink-2: #4a443b;
+  --muted: #8a8276;
+  --line: #e3dccf;
+  --line-2: #d6cdbd;
+  --gold: #a8875a;
+  --gold-soft: #f1e8d8;
+  --danger: #b4483c;
+  --shadow: 0 1px 2px rgba(40, 30, 15, .06), 0 8px 28px rgba(40, 30, 15, .07);
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14120f;
+    --paper-2: #1b1814;
+    --card: #1f1c17;
+    --ink: #f1ebdf;
+    --ink-2: #c9c0b1;
+    --muted: #8f8778;
+    --line: #2e2a23;
+    --line-2: #3a352c;
+    --gold: #c9a675;
+    --gold-soft: #2c261d;
+    --danger: #e0786b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+button:disabled { opacity: .38; cursor: default; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+
+.brand { font: 500 26px/1 var(--serif); letter-spacing: .01em; }
+.brand .dot { color: var(--gold); }
+.grow { flex: 1; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+/* --------------------------------------------------------------------------------------------- butoane */
+.primary, .soft, .ghost, .chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px;
+  transition: background .15s, color .15s, border-color .15s, transform .15s; white-space: nowrap; text-decoration: none;
+}
+.primary { background: var(--ink); color: var(--paper); font-weight: 500; letter-spacing: .01em; }
+.primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow); }
+.soft { border: 1px solid var(--line-2); background: var(--card); }
+.soft:hover:not(:disabled) { border-color: var(--gold); }
+.ghost { padding: 0 9px; color: var(--ink-2); }
+.ghost:hover:not(:disabled) { background: var(--paper-2); color: var(--ink); }
+.ghost.tiny { height: 26px; padding: 0 5px; }
+.ghost.tiny svg { width: 15px; height: 15px; }
+.ghost.danger:hover:not(:disabled), .chip.danger:hover { color: var(--danger); }
+.chip { height: 30px; padding: 0 11px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; color: var(--ink-2); }
+.chip svg { width: 15px; height: 15px; }
+.chip.on { border-color: var(--ink); color: var(--ink); background: var(--card); }
+
+/* ------------------------------------------------------------------------------------------ shared */
+.quote { margin: 0; max-width: 620px; text-align: center; padding-top: 28px; border-top: 1px solid var(--line); }
+.quote p { font: italic 400 22px/1.4 var(--serif); margin: 0 0 10px; color: var(--ink); }
+.quote footer { font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+.quote footer span { color: var(--muted); }
+.quote.small { border: 0; padding: 4px 0 0; text-align: left; }
+.quote.small p { font-size: 19px; }
+
+.brand-link { color: inherit; text-decoration: none; border-radius: 8px; }
+.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link:hover:not(:disabled) { color: var(--gold); }
+.lang { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.lang button { height: 24px; min-width: 32px; padding: 0 8px; border-radius: 999px; font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.lang button:hover { color: var(--ink); }
+.lang button.on { background: var(--ink); color: var(--paper); }
+.lang-select { height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); font: 500 11px/1 var(--sans); letter-spacing: .1em; cursor: pointer; }
+/* Cyrillic pages: Source Serif 4 for the headings */
+:root:is(:lang(bg), :lang(sr), :lang(uk)) { --serif: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif; }
+
+/* the footer of every page of the site: who made it, the licence, the source code */
+.site-foot { margin-top: 30px; max-width: 620px; text-align: center; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.site-foot p { margin: 0 0 4px; }
+.site-foot .made { font: italic 400 16px/1.4 var(--serif); color: var(--ink-2); margin-bottom: 6px; }
+.site-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 10px; }
+.site-foot nav a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.site-foot nav a:hover { color: var(--ink); text-decoration-color: var(--gold); }
+
+/* ------------------------------------------------------------------------------------------ the bar */
+/* The same bar as mindgearsoftware.com (its brand.css): the gear and the MINDGEAR word, a fine brass line under a
+   near-black band, Josefin Sans; "Unlocked" is a section of the site, after a thin separator. */
+@font-face { font-family: "MG Cinzel"; font-weight: 400; font-display: swap; src: url("/fonts/mg/cinzel-decorative-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MG Cinzel"; font-weight: 400; font-display: swap; src: url("/fonts/mg/cinzel-decorative-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "MG Josefin"; font-weight: 300 700; font-display: swap; src: url("/fonts/mg/josefin-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MG Josefin"; font-weight: 300 700; font-display: swap; src: url("/fonts/mg/josefin-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+.mg-bar {
+  --mg-bg: #0e1311; --mg-brass: #c8a060; --mg-brass-hi: #e2c891; --mg-brass-lo: #8a6a3a; --mg-ink: #ece2cb; --mg-line: rgba(200, 160, 96, .24);
+  position: sticky; top: 0; z-index: 50; align-self: stretch; margin: -28px -24px 0; height: 64px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(14, 19, 17, .95); border-bottom: 1px solid var(--mg-line); backdrop-filter: blur(8px);
+  font-family: "MG Josefin", "Josefin Sans", "Segoe UI", system-ui, sans-serif; color: var(--mg-ink);
+}
+.mg-brand { display: flex; align-items: center; min-width: 0; white-space: nowrap; }
+.mg-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 4px; }
+.mg-emblem { width: 38px; height: auto; display: block; }
+.mg-word { height: 17px; width: auto; display: block; }
+.mg-sep { width: 1px; height: 24px; margin: 0 16px; background: var(--mg-brass-lo); opacity: .8; }
+.mg-section { font: 400 18px/1 "MG Cinzel", "Cinzel Decorative", Georgia, serif; letter-spacing: .04em; color: var(--mg-brass-hi); text-decoration: none; padding-top: 2px; border-radius: 4px; }
+.mg-section:hover, .mg-section:focus-visible { color: #f0dcae; }
+.mg-bar :focus-visible { outline: 1px solid var(--mg-brass); outline-offset: 3px; }
+.mg-langs { position: relative; flex: none; }
+.mg-langs summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 36px; padding: 2px 12px 0; border: 1px solid var(--mg-line); border-radius: 4px; font-size: 14px; font-weight: 600; color: var(--mg-brass-hi); }
+.mg-langs summary::-webkit-details-marker { display: none; }
+.mg-langs summary::after { content: ""; width: 6px; height: 6px; margin-top: -5px; border: solid var(--mg-brass); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.mg-langs summary:hover, .mg-langs[open] summary { border-color: var(--mg-brass); }
+.mg-langs ul { position: absolute; right: 0; top: calc(100% + 10px); display: grid; width: 180px; margin: 0; padding: 8px; list-style: none; background: rgba(14, 19, 17, .98); border: 1px solid var(--mg-brass-lo); border-radius: 6px; box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+.mg-langs ul { max-height: calc(100vh - 96px); overflow-y: auto; }
+.mg-langs ul button, .mg-langs ul a { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 12px 9px; border-radius: 4px; font: 400 16px/1 "MG Josefin", "Josefin Sans", system-ui, sans-serif; color: var(--mg-ink); text-align: left; text-decoration: none; }
+.mg-langs ul button:hover, .mg-langs ul button:focus-visible, .mg-langs ul a:hover, .mg-langs ul a:focus-visible { background: rgba(200, 160, 96, .14); color: var(--mg-brass-hi); }
+.mg-langs ul button[aria-current], .mg-langs ul a[aria-current] { color: var(--mg-brass-hi); }
+.mg-flag { display: inline-flex; align-items: center; gap: 6px; }
+.mg-flag::before { flex: none; content: ""; width: 18px; height: 12px; border-radius: 2px; background: center / cover no-repeat; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.mg-langs ul .mg-flag::before { width: 21px; height: 14px; margin-top: -2px; }
+.mg-flag[data-flag="en"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 40%22%3E%3Cpath fill=%22%23012169%22 d=%22M0 0h60v40H0z%22/%3E%3Cpath stroke=%22%23fff%22 stroke-width=%228%22 d=%22M0 0l60 40M60 0L0 40%22/%3E%3Cpath stroke=%22%23c8102e%22 stroke-width=%223%22 d=%22M0 0l60 40M60 0L0 40%22/%3E%3Cpath stroke=%22%23fff%22 stroke-width=%2213%22 d=%22M30 0v40M0 20h60%22/%3E%3Cpath stroke=%22%23c8102e%22 stroke-width=%228%22 d=%22M30 0v40M0 20h60%22/%3E%3C/svg%3E"); }
+.mg-flag[data-flag="ro"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3 2%22%3E%3Cpath fill=%22%23002b7f%22 d=%22M0 0h1v2H0z%22/%3E%3Cpath fill=%22%23fcd116%22 d=%22M1 0h1v2H1z%22/%3E%3Cpath fill=%22%23ce1126%22 d=%22M2 0h1v2H2z%22/%3E%3C/svg%3E"); }
+.mg-flag[data-flag="bg"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3'><path fill='%23fff' d='M0 0h5v1H0z'/><path fill='%2300966e' d='M0 1h5v1H0z'/><path fill='%23d62612' d='M0 2h5v1H0z'/></svg>"); }
+.mg-flag[data-flag="cs"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path fill='%23fff' d='M0 0h6v2H0z'/><path fill='%23d7141a' d='M0 2h6v2H0z'/><path fill='%2311457e' d='M0 0l3 2-3 2z'/></svg>"); }
+.mg-flag[data-flag="sk"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'><path fill='%23fff' d='M0 0h9v2H0z'/><path fill='%230b4ea2' d='M0 2h9v2H0z'/><path fill='%23ee1c25' d='M0 4h9v2H0z'/><path fill='%23ee1c25' stroke='%23fff' stroke-width='.2' d='M2 1.2h2.6v2c0 1-.6 1.6-1.3 1.9-.7-.3-1.3-.9-1.3-1.9z'/><path fill='%23fff' d='M3.15 1.6h.3v2.4h-.3zM2.75 2.1h1.1v.25h-1.1zM2.6 2.6h1.4v.25H2.6z'/></svg>"); }
+.mg-flag[data-flag="pl"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'><path fill='%23fff' d='M0 0h8v2.5H0z'/><path fill='%23dc143c' d='M0 2.5h8V5H0z'/></svg>"); }
+.mg-flag[data-flag="hu"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'><path fill='%23ce2939' d='M0 0h6v1H0z'/><path fill='%23fff' d='M0 1h6v1H0z'/><path fill='%23477050' d='M0 2h6v1H0z'/></svg>"); }
+.mg-flag[data-flag="hr"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'><path fill='%23ff0000' d='M0 0h6v1H0z'/><path fill='%23fff' d='M0 1h6v1H0z'/><path fill='%23171796' d='M0 2h6v1H0z'/><path fill='%23fff' d='M2.55 .7h.9v1.2h-.9z'/><path fill='%23ff0000' d='M2.55 .7h.3v.3h-.3zM3.15 .7h.3v.3h-.3zM2.85 1h.3v.3h-.3zM2.55 1.3h.3v.3h-.3zM3.15 1.3h.3v.3h-.3zM2.85 1.6h.3v.3h-.3z'/></svg>"); }
+.mg-flag[data-flag="sl"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6'><path fill='%23fff' d='M0 0h12v2H0z'/><path fill='%23005da4' d='M0 2h12v2H0z'/><path fill='%23ed1c24' d='M0 4h12v2H0z'/><path fill='%23005da4' stroke='%23ed1c24' stroke-width='.2' d='M2.2 1h2v1.6c0 .8-.5 1.2-1 1.4-.5-.2-1-.6-1-1.4z'/><path fill='%23fff' d='M2.5 2.9l.7-.9.7.9z'/></svg>"); }
+.mg-flag[data-flag="sr"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'><path fill='%23c6363c' d='M0 0h6v1H0z'/><path fill='%230c4076' d='M0 1h6v1H0z'/><path fill='%23fff' d='M0 2h6v1H0z'/></svg>"); }
+.mg-flag[data-flag="uk"]::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><path fill='%230057b7' d='M0 0h3v1H0z'/><path fill='%23ffd700' d='M0 1h3v1H0z'/></svg>"); }
+@media (max-width: 768px) { .mg-bar { padding: 0 14px; } .mg-emblem { width: 34px; } .mg-word { height: 15px; } .mg-sep { margin: 0 12px; } .mg-section { font-size: 16px; } }
+@media (max-width: 400px) { .mg-bar { gap: 8px; } .mg-logo { gap: 8px; } .mg-emblem { width: 30px; } .mg-word { height: 13px; } .mg-sep { height: 20px; margin: 0 9px; } .mg-section { font-size: 14.5px; } .mg-langs summary { padding: 2px 9px 0; gap: 6px; } }

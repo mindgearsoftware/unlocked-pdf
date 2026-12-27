@@ -1,0 +1,122 @@
+/* The hub: one engraved plate from an 1890 catalogue. The bar on top is the main site's and is styled in base.css.
+   IM Fell English has no Cyrillic: the Bulgarian, Serbian and Ukrainian pages use Old Standard TT for the text and
+   Caveat for the handwriting (Kalam has no Cyrillic either). */
+:root {
+  --ink: #34251a; --ink-2: #5a4632; --paper: #f1e7cf; --red: #a8352b;
+  --f-text: "IM Fell English", "Old Standard TT", Georgia, serif;
+  --f-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --f-hand: "Kalam", "Caveat Variable", cursive;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+:root:is(:lang(bg), :lang(sr), :lang(uk)) {
+  --f-text: "Old Standard TT", Georgia, serif;
+  --f-sc: "Old Standard TT", Georgia, serif;
+  --f-hand: "Caveat Variable", cursive;
+}
+html, body { height: auto; }
+body { background: var(--grain), var(--paper); color: var(--ink); font: 400 18px/1.4 var(--f-text); font-feature-settings: normal; -webkit-font-smoothing: antialiased; }
+#hub a { color: inherit; }
+#hub .sc { font-family: var(--f-sc); }
+:root:is(:lang(bg), :lang(sr), :lang(uk)) #hub .sc { font-variant-caps: small-caps; }
+/* the bar sits flush on top here (base.css pulls it over the editor's padding) */
+#hub .mg-bar { margin: 0; }
+
+/* ------------------------------------------------------------------ the plate: one scene, everything lies on the bench */
+.plate { max-width: 1440px; margin: 0 auto; padding: 28px 40px 40px; }
+.bench { position: relative; container-type: inline-size; }
+.scene { position: relative; width: 100%; aspect-ratio: 1360 / 1070; font-size: calc(100cqw / 85); }
+.scene > * { position: absolute; }
+.scene figure { margin: 0; }
+.wood { inset: 0; width: 100%; height: 100%; }
+.frame { inset: 0; pointer-events: none; border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -7px; }
+.plateno { left: 2.2%; top: 1.6%; font: italic 400 1.05em/1 var(--f-text); }
+.plateno.r { left: auto; right: 2.2%; }
+
+.title { left: 22%; width: 56%; top: 2.5%; text-align: center; }
+.title h1 { margin: 0; font: 400 2.9em/1 "IM Fell English SC", Georgia, serif; letter-spacing: .12em; }
+.title .sub { margin: .3em 0 0; font: italic 400 1.35em/1.2 var(--f-text); }
+.title .rule { display: block; width: 62%; height: .9em; margin: .45em auto .5em; }
+.title .lead { margin: 0 auto; max-width: 36em; font-size: 1em; line-height: 1.38; color: var(--ink-2); }
+
+.press { left: 2.2%; top: 15.4%; width: 95.6%; aspect-ratio: 1300 / 660; }
+.press svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.press .go { cursor: pointer; outline: none; }
+.press .ring { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 5; opacity: 0; }
+.press .go:focus-visible .ring { opacity: 1; }
+.press .letters { font-family: var(--f-text); }
+.note { position: absolute; width: 17.5%; margin: 0; font-size: .9em; line-height: 1.28; }
+.note.l { text-align: right; }
+.note b { font: italic 400 1.15em/1 var(--f-text); margin-right: .15em; }
+.note i { font-style: italic; }
+.caption { position: absolute; left: 30%; width: 40%; top: 89%; margin: 0; text-align: center; font-size: 1em; line-height: 1.3; }
+.caption .no { font: 400 1.18em/1 var(--f-sc); letter-spacing: .06em; }
+
+/* invoice */
+.invoice { left: 4.4%; top: 70.4%; width: 22.5%; transform: rotate(-3.5deg); background: var(--grain), #f8f1de; padding: 1.3em 1.4em 3.3em; box-shadow: .25em .35em 0 rgba(52, 37, 26, .18); font-size: .92em; }
+.invoice::before { content: ""; position: absolute; inset: .45em; border: 1px solid rgba(52, 37, 26, .55); pointer-events: none; }
+.invoice h2 { margin: 0; text-align: center; font: 400 1.6em/1 var(--f-sc); letter-spacing: .16em; }
+.invoice .meta { display: flex; justify-content: space-between; gap: .6em; margin: .5em 0 .7em; font-style: italic; font-size: .92em; }
+.invoice .row { display: flex; align-items: baseline; gap: .3em; margin: .3em 0; }
+.invoice .row .dots { flex: 1; border-bottom: 1.5px dotted var(--ink); transform: translateY(-.25em); }
+.invoice .tot { margin-top: .55em; padding-top: .35em; border-top: 1px solid var(--ink); font-size: 1.12em; }
+.invoice .fine { margin: .7em 0 0; font-style: italic; font-size: .86em; line-height: 1.25; }
+.invoice .paid { position: absolute; right: 7%; bottom: 3%; width: 38%; transform: rotate(-7deg); mix-blend-mode: multiply; opacity: .9; }
+
+/* notebook */
+.notebook { left: 31%; top: 81.4%; width: 25%; transform: rotate(1.6deg); padding: 1.4em 1.6em 1.3em 2.6em; box-shadow: .25em .35em 0 rgba(52, 37, 26, .18);
+  background: var(--grain), repeating-linear-gradient(transparent 0 1.6em, rgba(60, 80, 120, .22) 1.6em calc(1.6em + 1px)), #f6eed9; background-position: 0 0, 0 .9em, 0 0; }
+.notebook::before { content: ""; position: absolute; left: 1.8em; top: 0; bottom: 0; width: 1px; background: rgba(168, 53, 43, .45); }
+.notebook::after { content: ""; position: absolute; right: 1.3em; top: -.3em; bottom: -.3em; width: .55em; background: #3d2c20; }
+.notebook blockquote { margin: 0; font: 400 1.32em/1.21 var(--f-hand); color: #2c2a44; padding-right: 1.2em; }
+.notebook cite { display: block; margin-top: .45em; text-align: right; padding-right: 1.4em; font: 400 1.1em/1 var(--f-hand); font-style: normal; color: #2c2a44; }
+:root:is(:lang(bg), :lang(sr), :lang(uk)) .notebook blockquote { font-size: 1.5em; line-height: 1.07; }
+
+/* screwdriver and its tag */
+.driver { left: 59.5%; top: 83.2%; width: 19%; }
+.driver svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tag { position: absolute; left: 52%; top: 58%; min-width: 60%; padding: .55em .9em .6em 1.9em; background: var(--grain), #e8d3a2; transform: rotate(-8deg);
+  clip-path: polygon(1.4em 0, 100% 0, 100% 100%, 1.4em 100%, 0 50%); font-size: 1.08em; line-height: 1.1; white-space: nowrap; }
+.tag::before { content: ""; position: absolute; left: .75em; top: 50%; width: .5em; height: .5em; margin-top: -.25em; border-radius: 50%; background: #8a6a45; }
+.tag s { display: block; font-style: italic; text-decoration-thickness: 1.5px; color: var(--ink-2); }
+.tag strong { font: 400 1.25em/1.1 var(--f-sc); letter-spacing: .06em; }
+.tag.long strong { font-size: 1em; letter-spacing: .02em; }
+.tag.long s { font-size: .9em; }
+
+/* coffee */
+.coffee { left: 80.6%; top: 74%; width: 15.4%; text-decoration: none; text-align: center; display: block; }
+.coffee svg { display: block; width: 100%; height: auto; overflow: visible; }
+.coffee .steam path { transition: transform .6s, opacity .6s; }
+.coffee:hover .steam path, .coffee:focus-visible .steam path { transform: translateY(-.4em); opacity: .9; }
+.coffee:focus-visible { outline: 1.5px dashed var(--ink); outline-offset: .4em; }
+.coffee > span { display: block; margin-top: .3em; font-size: .9em; line-height: 1.25; }
+.coffee > span i { display: block; font: 400 1.1em/1.2 var(--f-sc); font-style: normal; letter-spacing: .05em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.figno { font-style: italic; }
+
+.colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin: 14px 4px 0; font-size: 15px; font-style: italic; color: var(--ink-2); }
+
+/* ------------------------------------------------------------------ phone: the objects one under another, like plates in an old book */
+@media (max-width: 760px) {
+  .plate { padding: 18px 14px 28px; }
+  .scene { aspect-ratio: auto; font-size: 16px; display: flex; flex-direction: column; gap: 34px; padding: 26px 18px 30px; }
+  .scene > * { position: relative; left: auto !important; top: auto !important; width: auto !important; transform: none; }
+  .wood, .plateno { display: none; }
+  .scene > .frame { position: absolute; left: 0 !important; top: 0 !important; width: 100% !important; height: 100%; }
+  .press .letters { font-size: 34px; }
+  .title { text-align: center; }
+  .title h1 { font-size: 30px; }
+  .title .sub { font-size: 19px; }
+  .title .lead { font-size: 16px; }
+  .press { aspect-ratio: auto; }
+  .press svg { position: relative; display: block; height: auto; aspect-ratio: 960 / 520; }
+  .press .leader { display: none; }
+  .notes { margin: 14px 0 0; display: grid; gap: 6px; }
+  .note { position: static; width: auto; text-align: left !important; font-size: 15.5px; }
+  .caption { position: static; width: auto; margin-top: 14px; font-size: 16px; }
+  .invoice { transform: rotate(-1.2deg); font-size: 15px; margin: 0 6px; }
+  .notebook { transform: rotate(1deg); font-size: 15px; margin: 0 6px; }
+  .driver { width: 78% !important; margin: 0 auto 40px; }
+  .tag { font-size: 14px; }
+  .coffee { width: 58% !important; margin: 0 auto; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .coffee .steam path { transition: none; } }

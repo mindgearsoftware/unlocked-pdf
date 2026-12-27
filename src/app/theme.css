@@ -1,0 +1,243 @@
+/*
+ * The Android app's look. An atelier at night: aged paper and ivory, dark walnut for the bars, old brass for what you
+ * touch, a serif for anything that is read rather than tapped, and a few fine art-nouveau lines. The website keeps its
+ * own look: everything here is scoped to html.app and loaded only by the app build.
+ */
+html.app {
+  --wood: #2a1c13;
+  --wood-2: #3a281b;
+  --wood-hi: #4a3323;
+  --wood-line: #120b06;
+  --brass: #c9a35a;
+  --brass-hi: #efd9a2;
+  --brass-lo: #8f6a2b;
+  --brass-ink: #2a1a0c;
+  --on-wood: #e3cb95;
+  --on-wood-2: #b79b6a;
+  --brass-grad: linear-gradient(180deg, #f1dca6 0%, #d2ad66 46%, #a87f37 100%);
+  --wood-grad: repeating-linear-gradient(90deg, rgba(255, 236, 200, .018) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, var(--wood-hi), var(--wood) 62%);
+
+  --paper: #f1e9d8;
+  --paper-2: #e6dbc3;
+  --card: #fbf6ea;
+  --ink: #2b2016;
+  --ink-2: #5c4934;
+  --muted: #8b785c;
+  --line: #ddcfb1;
+  --line-2: #c9b58d;
+  --gold: #9c7531;
+  --gold-soft: #efe2c4;
+  --danger: #a63d2f;
+  --desk: #d9cbae;
+  --shadow: 0 1px 2px rgba(60, 40, 15, .1), 0 10px 30px rgba(60, 40, 15, .14);
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  color-scheme: light;
+}
+html.app[data-theme="dark"] {
+  --wood: #170f09;
+  --wood-2: #22170f;
+  --wood-hi: #2b1d13;
+  --paper: #1c150f;
+  --paper-2: #241a12;
+  --card: #2a1f16;
+  --ink: #f0e3c7;
+  --ink-2: #cdb994;
+  --muted: #9b8765;
+  --line: #3b2d1f;
+  --line-2: #504029;
+  --gold: #d5b06a;
+  --gold-soft: #3b2c1c;
+  --danger: #e08a78;
+  --desk: #100b07;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  html.app:not([data-theme="light"]) {
+    --wood: #170f09;
+    --wood-2: #22170f;
+    --wood-hi: #2b1d13;
+    --paper: #1c150f;
+    --paper-2: #241a12;
+    --card: #2a1f16;
+    --ink: #f0e3c7;
+    --ink-2: #cdb994;
+    --muted: #9b8765;
+    --line: #3b2d1f;
+    --line-2: #504029;
+    --gold: #d5b06a;
+    --gold-soft: #3b2c1c;
+    --danger: #e08a78;
+    --desk: #100b07;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+
+html.app body {
+  background: radial-gradient(120% 70% at 50% 0%, rgba(255, 248, 230, .5), transparent 60%), var(--paper);
+  -webkit-tap-highlight-color: transparent;
+}
+html.app ::selection { background: rgba(201, 163, 90, .35); }
+
+/* ----------------------------------------------------------------------------------------- buttons */
+html.app .primary {
+  background: var(--brass-grad); color: var(--brass-ink); font-weight: 600; letter-spacing: .02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(80, 50, 15, .45), 0 1px 3px rgba(30, 18, 6, .35);
+}
+html.app .primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(80, 50, 15, .45), 0 4px 14px rgba(30, 18, 6, .3); }
+html.app .soft { background: var(--card); border-color: var(--line-2); }
+html.app .chip.on { border-color: var(--gold); color: var(--ink); background: var(--gold-soft); }
+html.app .seg-btn.on, html.app .lang button.on { background: var(--brass-grad); color: var(--brass-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
+html.app .swatch.on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--gold); }
+html.app :focus-visible { outline-color: var(--brass); }
+
+/* ------------------------------------------------------------------------------------ the wood bars */
+html.app .topbar {
+  height: 58px; background: var(--wood-grad); border-bottom: 1px solid var(--wood-line);
+  box-shadow: inset 0 -1px 0 rgba(201, 163, 90, .35), 0 2px 8px rgba(20, 12, 5, .25); position: relative; z-index: 3;
+}
+html.app .topbar .ghost { color: var(--on-wood); }
+html.app .topbar .ghost:hover:not(:disabled), html.app .topbar .ghost.on { background: rgba(201, 163, 90, .14); color: var(--brass-hi); }
+html.app .topbar .ghost:disabled { opacity: .3; }
+html.app .topbar .top-group { border-left-color: rgba(201, 163, 90, .22); }
+html.app .topbar .doc-name { color: var(--on-wood-2); }
+html.app .topbar .lang { border-color: rgba(201, 163, 90, .3); }
+html.app .topbar .lang button { color: var(--on-wood-2); }
+html.app .brand {
+  background: linear-gradient(180deg, #f6e3b0 10%, #c99a4c 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 600; letter-spacing: .03em;
+}
+html.app .brand .dot { color: var(--brass); -webkit-text-fill-color: var(--brass); }
+html.app .topbar .noads { font: italic 500 15px/1 var(--serif); letter-spacing: .02em; }
+
+html.app .toolbar { background: var(--wood-grad); border-color: var(--wood-line); }
+html.app .tool-group { border-color: rgba(201, 163, 90, .2); }
+html.app .tool { color: var(--on-wood); border-radius: 12px; transition: background .18s, color .18s, transform .18s; }
+html.app .tool:hover { background: rgba(201, 163, 90, .14); color: var(--brass-hi); }
+html.app .tool.on {
+  background: var(--brass-grad); color: var(--brass-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(80, 50, 15, .45), 0 2px 6px rgba(0, 0, 0, .35);
+}
+html.app .tool-label { background: var(--wood); color: var(--brass-hi); border: 1px solid rgba(201, 163, 90, .4); }
+
+html.app .props, html.app .search-bar { background: var(--paper); border-bottom-color: var(--line-2); }
+html.app .props-hint { font: italic 400 14.5px/1.2 var(--serif); color: var(--ink-2); }
+html.app .thumbs { background: var(--paper-2); border-color: var(--line-2); }
+
+/* ------------------------------------------------------------------------- the desk and its papers */
+html.app .canvas-area {
+  background: radial-gradient(120% 90% at 50% 20%, rgba(255, 250, 238, .22), rgba(40, 25, 10, .1)), var(--desk);
+}
+html.app .page { box-shadow: 0 1px 2px rgba(40, 24, 8, .2), 0 14px 34px rgba(40, 24, 8, .24); border-radius: 1.5px; }
+html.app .sel { stroke: var(--brass); }
+html.app .handle { fill: var(--brass-hi); stroke: var(--brass-lo); }
+
+/* ------------------------------------------------------------------------- overlays: sheets, dialogs */
+html.app .modal-back { background: rgba(26, 16, 8, .5); backdrop-filter: blur(4px) saturate(.9); animation: fade .18s ease-out; }
+html.app .modal {
+  background: var(--card); border-radius: 18px; border: 1px solid var(--line-2);
+  outline: 1px solid var(--line); outline-offset: -6px; padding: 22px 22px 22px; animation: lift .26s cubic-bezier(.2, .8, .2, 1);
+  max-height: calc(100vh - 40px); overflow-y: auto;
+}
+html.app .modal h2 { font-weight: 600; letter-spacing: .01em; }
+html.app .modal header { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+html.app .tool-sheet { background: var(--card); border-top: 1px solid var(--line-2); }
+html.app .sheet-grip { background: var(--brass); opacity: .7; }
+html.app .tool-card { color: var(--ink-2); }
+html.app .tool-card.on { background: var(--brass-grad); color: var(--brass-ink); }
+html.app .tool-card.action svg { color: var(--gold); }
+html.app .sheet-back { background: rgba(26, 16, 8, .38); }
+html.app .object-menu { background: var(--card); border-color: var(--line-2); }
+html.app .menu-item svg { color: var(--gold); }
+html.app .menu-item.danger svg { color: inherit; }
+html.app .busy, html.app .toast {
+  background: var(--wood); color: var(--brass-hi); border: 1px solid rgba(201, 163, 90, .45);
+  box-shadow: 0 8px 26px rgba(20, 12, 5, .35); font-size: 13.5px;
+}
+html.app .toast { bottom: calc(80px + var(--ad-h, 0px)); }
+html.app .note-card { border-color: var(--gold); }
+
+/* --------------------------------------------------------------------------------- the start screen */
+html.app .landing { padding: 0 0 36px; }
+html.app .landing-top {
+  max-width: none; padding: 10px 14px 10px 18px; background: var(--wood-grad);
+  box-shadow: inset 0 -1px 0 rgba(201, 163, 90, .35);
+}
+html.app .landing-top .lang { border-color: rgba(201, 163, 90, .3); }
+html.app .landing-top .lang button { color: var(--on-wood-2); }
+html.app .landing-top .lang button.on, html.app .topbar .lang button.on { color: var(--brass-ink); }
+html.app .settings-btn { color: var(--on-wood); }
+html.app .settings-btn:hover { background: rgba(201, 163, 90, .14); }
+html.app .hero { padding: 5.5vh 22px 2vh; max-width: 640px; }
+html.app .hero > * { animation: rise-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+html.app .hero > :nth-child(2) { animation-delay: .06s; }
+html.app .hero > :nth-child(3) { animation-delay: .12s; }
+html.app .hero > :nth-child(4) { animation-delay: .18s; }
+html.app .hero > :nth-child(n+5) { animation-delay: .24s; }
+html.app .eyebrow { color: var(--gold); letter-spacing: .3em; font-size: 11px; }
+html.app .hero h1 { font-weight: 600; font-size: clamp(34px, 9vw, 54px); margin-bottom: 14px; }
+html.app .hero h1 em { color: var(--gold); font-weight: 500; }
+html.app .hero-flourish { margin: 0 auto 26px; }
+html.app .drop {
+  background: var(--card); border: 1px solid var(--line-2); outline: 1px solid var(--line-2); outline-offset: -8px;
+  border-radius: 20px; padding: 36px 24px 32px;
+}
+html.app .drop:hover:not(:disabled), html.app .drop.over { border-color: var(--brass); outline-color: var(--brass); }
+html.app .drop-icon {
+  width: 60px; height: 60px; background: var(--brass-grad); color: var(--brass-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 0 rgba(80, 50, 15, .35), 0 4px 12px rgba(60, 35, 10, .25);
+}
+html.app .drop-title { font-weight: 600; font-size: 24px; }
+html.app .features { margin-top: 34px; }
+html.app .features li::before { width: 6px; height: 6px; background: none; border: 1px solid var(--gold); transform: rotate(45deg); top: .55em; }
+html.app .quote { border-top: 0; padding-top: 6px; }
+html.app .quote p { color: var(--ink-2); }
+
+/* the shelf of recent documents */
+.library { width: 100%; margin-top: 30px; text-align: left; }
+.library-title { display: flex; align-items: center; gap: 8px; font: 600 19px/1 var(--serif); color: var(--ink); margin: 0 0 12px; letter-spacing: .02em; }
+.library-title svg { color: var(--gold); width: 18px; height: 18px; }
+.shelf {
+  display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 18px; scroll-snap-type: x proximity;
+  background: linear-gradient(0deg, rgba(120, 85, 40, .22) 0 3px, transparent 3px) bottom / 100% 14px no-repeat;
+}
+.book { position: relative; flex: none; width: 112px; scroll-snap-align: start; animation: rise-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+.book-cover {
+  display: block; width: 112px; height: 150px; border-radius: 3px 7px 7px 3px; overflow: hidden; background: #fff;
+  box-shadow: inset 3px 0 0 rgba(0, 0, 0, .06), 0 1px 2px rgba(40, 24, 8, .25), 0 8px 18px rgba(40, 24, 8, .22);
+  transition: transform .2s;
+}
+.book-cover:active { transform: translateY(-3px) scale(.98); }
+.book-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.book-blank { display: grid; place-items: center; height: 100%; color: var(--muted); }
+.book-meta { display: grid; gap: 2px; padding: 8px 2px 0; }
+.book-name { font: 600 14.5px/1.15 var(--serif); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.book-sub { font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+.book-x { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow); padding: 0; justify-content: center; }
+.library-note { margin: 4px 0 0; }
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes lift { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* phone layout of the editor: the wood bars at both ends, the thumb reaches the tools */
+@media (max-width: 820px) {
+  html.app .topbar { height: 54px; padding: 0 6px; }
+  html.app .topbar .brand { font-size: 20px; }
+  html.app .topbar .brand-btn { padding: 0 4px 0 6px; }
+  html.app .topbar .ghost { padding: 0 7px; }
+  html.app .topbar .top-group { padding-left: 4px; margin-left: 2px; }
+  html.app .topbar .noads { font-size: 14px; padding: 0 4px; white-space: normal; line-height: 1; max-width: 64px; text-align: center; }
+  html.app .toolbar.compact { padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  html.app .toolbar.compact .tool { width: 46px; height: 46px; }
+  html.app .editor.pages-open .thumbs { background: var(--card); border-top: 1px solid var(--line-2); }
+}
+.book .book-x.ghost.tiny { width: 28px; height: 28px; min-width: 28px; }
+/* overlays end above the ad banner, which is a native view over the bottom of the page */
+html.app .sheet-back, html.app .modal-back, html.app .menu-back { bottom: var(--ad-h, 0px); }
+html.app .tool-sheet { padding-bottom: 18px; }
+html.app[data-theme="dark"] body { background: radial-gradient(120% 70% at 50% 0%, rgba(201, 163, 90, .1), transparent 60%), var(--paper); }
+@media (prefers-color-scheme: dark) {
+  html.app:not([data-theme="light"]) body { background: radial-gradient(120% 70% at 50% 0%, rgba(201, 163, 90, .1), transparent 60%), var(--paper); }
+}

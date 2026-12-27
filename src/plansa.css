@@ -1,0 +1,141 @@
+/* The website editor in the hand of the hub's catalogue plate: cream paper, brown ink, brass. The start screen is drawn
+   like the plate (double frame, IM Fell, the press's feed table as the drop area, a catalogue tag, the coffee cup);
+   the open editor only takes the palette and the headings, its working text stays in Inter. The Android app (html.app)
+   keeps its own look. Cyrillic pages use Old Standard TT, as on the hub. */
+html:not(.app) {
+  --paper: #f3ead6; --paper-2: #ebe0c8; --card: #fbf6ea;
+  --ink: #2a1f16; --ink-2: #4f3f2f; --muted: #6b5a45;
+  --line: #dfd2b8; --line-2: #cdbd9c;
+  --gold: #7a5c2e; --gold-soft: #ecdfc2; --danger: #a8352b;
+  --shadow: 0 1px 2px rgba(52, 37, 26, .08), 0 8px 26px rgba(52, 37, 26, .1);
+  --serif: "IM Fell English", "Old Standard TT", Georgia, serif;
+  --pl-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --pl-hand: "Kalam", "Caveat Variable", cursive;
+  --pl-line: #34251a; --pl-wood: #d9bd8e; --pl-wood-2: #a8763f; --pl-leg: #b07c47; --pl-roller: #8f8a80; --pl-roller-2: #b6b0a4;
+  --pl-saucer: #efe4cb; --pl-cup: #f6eed9; --pl-tag: #e8d3a2; --pl-frame: #34251a;
+  --pl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-synthesis-weight: none;
+}
+html:not(.app):is(:lang(bg), :lang(sr), :lang(uk)) { --serif: "Old Standard TT", Georgia, serif; --pl-sc: "Old Standard TT", Georgia, serif; --pl-hand: "Caveat Variable", cursive; }
+/* night: light ink on dark paper */
+@media (prefers-color-scheme: dark) {
+  html:not(.app) {
+    --paper: #17140f; --paper-2: #1e1a14; --card: #231e17;
+    --ink: #efe5cf; --ink-2: #cdbfa5; --muted: #a89a82;
+    --line: #332c22; --line-2: #4a3f30;
+    --gold: #d0ad78; --gold-soft: #2e2619; --danger: #e0786b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .4);
+    --pl-line: #d9c9a8; --pl-wood: #3b2f21; --pl-wood-2: #57422a; --pl-leg: #5e4529; --pl-roller: #5d5850; --pl-roller-2: #7c766b;
+    --pl-saucer: #2b241b; --pl-cup: #d8cbb0; --pl-tag: #d9c08c; --pl-frame: #cdbfa5;
+    --pl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .88 0 0 0 0 .72 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ------------------------------------------------------------------ start screen: the plate */
+html:not(.app) .landing { background: var(--pl-grain), var(--paper); font-feature-settings: normal; }
+html:not(.app) .hero {
+  flex: none;
+  max-width: 780px; margin-top: 30px; padding: 46px 44px 44px; background: var(--pl-grain), var(--card);
+  border: 1.5px solid var(--pl-frame); outline: 1px solid var(--pl-frame); outline-offset: -7px; box-shadow: var(--shadow); font-family: var(--serif);
+}
+html:not(.app) .eyebrow { font: 400 15px/1 var(--pl-sc); letter-spacing: .22em; color: var(--gold); margin-bottom: 14px; }
+html:not(.app) .web-kicker { margin: 0 0 14px; font: italic 400 19px/1.3 var(--serif); letter-spacing: 0; color: var(--ink-2); }
+html:not(.app) .hero h1.web-h1 { margin: 0; font: 400 clamp(40px, 6vw, 62px)/1.04 var(--serif); letter-spacing: 0; color: var(--ink); }
+html:not(.app) .hero h1.web-h1 em { font-weight: 400; color: var(--ink-2); }
+.pl-rule { display: block; width: min(260px, 70%); height: 14px; margin: 16px auto 18px; color: var(--pl-line); }
+html:not(.app) .web-lead { margin: 0 0 30px; font: 400 18.5px/1.45 var(--serif); color: var(--ink-2); }
+
+/* the drop area: the press's feed table, with the open button as a catalogue tag */
+html:not(.app) .drop.web-drop {
+  position: relative; max-width: 600px; padding: 18px 24px 24px; gap: 10px; border-radius: 3px; border: 1px solid var(--pl-frame);
+  background: var(--pl-grain), var(--paper); box-shadow: .3em .4em 0 rgba(52, 37, 26, .16); transition: transform .2s, background-color .2s, box-shadow .2s;
+}
+html:not(.app) .drop.web-drop::before { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--line-2); pointer-events: none; }
+html:not(.app) .drop.web-drop:hover:not(:disabled) { transform: translateY(-2px); box-shadow: .35em .55em 0 rgba(52, 37, 26, .18); }
+html:not(.app) .drop.web-drop.over { background: var(--pl-grain), var(--gold-soft); box-shadow: 0 0 0 3px var(--gold), .35em .55em 0 rgba(52, 37, 26, .18); }
+html:not(.app) .drop.web-drop:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.pl-feed { display: block; width: min(360px, 100%); height: auto; overflow: visible; }
+.pl-ink { stroke: var(--pl-line); stroke-width: 1.3; }
+.pl-hatch { stroke: var(--pl-line); opacity: .45; }
+.pl-wood { fill: var(--pl-wood); }
+.pl-wood-2 { fill: var(--pl-wood-2); }
+.pl-leg { fill: var(--pl-leg); }
+.pl-page { fill: #fffaf0; stroke: #34251a; stroke-width: 1.3; }
+.pl-text { stroke: #34251a; opacity: .7; }
+.pl-bar { fill: #151010; }
+.pl-sig { stroke: #24305e; }
+.pl-seal { fill: #a8352b; opacity: .85; }
+.pl-roller { fill: var(--pl-roller); }
+.pl-roller-top { fill: var(--pl-roller-2); }
+.pl-roller-lines { stroke-width: .7; opacity: .5; }
+.pl-brass { fill: #c49a52; }
+.pl-sheet { transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+.web-drop:hover:not(:disabled) .pl-sheet, .web-drop:focus-visible .pl-sheet { transform: translateX(14px); }
+.web-drop.over .pl-sheet { animation: pl-feed 1.4s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes pl-feed { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 75% { transform: translateX(70px); opacity: 1; } 100% { transform: translateX(78px); opacity: 0; } }
+html:not(.app) .web-drop .drop-title {
+  position: relative; display: inline-block; padding: .42em 1.05em .44em 1.95em; background: var(--pl-grain), var(--pl-tag); color: #2a1f16;
+  font: 400 23px/1.1 var(--pl-sc); letter-spacing: .05em; clip-path: polygon(1.05em 0, 100% 0, 100% 100%, 1.05em 100%, 0 50%); transform: rotate(-2deg);
+}
+html:not(.app) .web-drop .drop-title::before { content: ""; position: absolute; left: .62em; top: 50%; width: .36em; height: .36em; margin-top: -.18em; border-radius: 50%; background: #8a6a45; }
+html:not(.app) .web-drop .drop-sub { font: italic 400 15.5px/1.3 var(--serif); color: var(--muted); }
+html:not(.app) .alt { font: 400 16px/1.4 var(--serif); color: var(--muted); }
+html:not(.app) .alt .link { font: inherit; color: var(--ink); }
+
+/* the tools, engraved */
+html:not(.app) .tool-row { list-style: none; padding: 0; margin: 30px 0 0; width: 100%; max-width: 640px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 6px; }
+html:not(.app) .tool-row li { width: 86px; display: grid; justify-items: center; align-content: start; gap: 7px; font: italic 400 14px/1.2 var(--serif); color: var(--ink-2); text-align: center; animation: pl-in .6s ease-out both; }
+html:not(.app) .tool-row-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); border: 1px solid var(--pl-line); box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--line-2); }
+html:not(.app) .tool-row-icon svg { width: 19px; height: 19px; }
+@keyframes pl-in { from { opacity: 0; transform: translateY(8px); } }
+html:not(.app) .privacy { justify-content: center; text-align: center; font: italic 400 15px/1.3 var(--serif); color: var(--muted); }
+
+html:not(.app) .catch { margin-top: 44px; padding-top: 30px; border-top: 1px solid var(--pl-line); }
+html:not(.app) .catch h2 { font: 400 29px/1.15 var(--pl-sc); letter-spacing: .04em; color: var(--ink); }
+html:not(.app) .catch h2 em { font: italic 400 26px/1.15 var(--serif); letter-spacing: 0; color: var(--gold); }
+html:not(.app) .catch .features { font: 400 17px/1.4 var(--serif); color: var(--ink-2); gap: 12px; }
+html:not(.app) .catch .features li::before { top: .72em; width: 9px; background: var(--pl-line); }
+html:not(.app) .catch .features b { font-weight: 400; font-style: italic; color: var(--ink); }
+
+/* the donation: the workshop's coffee cup */
+html:not(.app) .land-donate { margin-top: 40px; }
+.pl-coffee { display: grid; justify-items: center; gap: 6px; max-width: 420px; color: var(--ink); text-decoration: none; text-align: center; border-radius: 4px; }
+.pl-coffee svg { width: 150px; height: auto; overflow: visible; }
+.pl-steam { stroke: var(--pl-line); opacity: .55; }
+.pl-steam path { transition: transform .6s, opacity .6s; }
+.pl-coffee:hover .pl-steam path, .pl-coffee:focus-visible .pl-steam path { transform: translateY(-5px); opacity: .9; }
+.pl-coffee:focus-visible { outline: 1.5px dashed var(--ink); outline-offset: 6px; }
+.pl-saucer { fill: var(--pl-saucer); }
+.pl-cup { fill: var(--pl-cup); stroke-width: 1.6; }
+.pl-cup-in { color: var(--pl-cup); }
+.pl-coffee-in { fill: #5a3b22; }
+.pl-coffee-body { font: italic 400 17px/1.35 var(--serif); color: var(--ink-2); }
+.pl-coffee-go { font: 400 19px/1.2 var(--pl-sc); letter-spacing: .05em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+/* the quote, as the page of a notebook */
+html:not(.app) .landing > .quote {
+  position: relative; margin-top: 34px; max-width: 520px; padding: 22px 34px 18px 46px; border: 0; text-align: left; transform: rotate(-1deg);
+  background: var(--pl-grain), repeating-linear-gradient(transparent 0 30px, rgba(60, 80, 120, .2) 30px 31px), var(--card); background-position: 0 0, 0 12px, 0 0;
+  box-shadow: .25em .35em 0 rgba(52, 37, 26, .16);
+}
+html:not(.app) .landing > .quote::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 0; width: 1px; background: rgba(168, 53, 43, .45); }
+html:not(.app) .landing > .quote p { font: 400 22px/1.36 var(--pl-hand); color: var(--ink); }
+html:not(.app) .landing > .quote footer { font: 400 17px/1 var(--pl-hand); letter-spacing: 0; text-transform: none; text-align: right; color: var(--ink-2); }
+html:not(.app) .site-foot { font-family: var(--serif); font-size: 14px; color: var(--muted); }
+html:not(.app) .site-foot .made { font-size: 17px; }
+
+@media (max-width: 560px) {
+  html:not(.app) .hero { margin-top: 18px; padding: 30px 18px 30px; }
+  html:not(.app) .drop.web-drop { padding: 14px 14px 20px; }
+  html:not(.app) .web-drop .drop-title { font-size: 20px; }
+  html:not(.app) .tool-row li { width: 76px; }
+  html:not(.app) .landing > .quote { padding: 18px 20px 16px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-sheet, .pl-steam path { transition: none; }
+  .web-drop.over .pl-sheet { animation: none; transform: translateX(14px); }
+  html:not(.app) .tool-row li { animation: none; }
+}
+
+/* ------------------------------------------------------------------ the open editor: palette and headings only */
+html:not(.app) .topbar .brand, html:not(.app) .modal h2 { letter-spacing: 0; }

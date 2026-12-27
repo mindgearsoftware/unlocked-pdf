@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the app's dark walnut (src/app/theme.css): behind the status and navigation bars, under the wood bars -->
+    <color name="paper">#2A1C13</color>
+    <color name="wood">#2A1C13</color>
+    <color name="brass">#C9A35A</color>
+    <bool name="lightBars">false</bool>
+</resources>

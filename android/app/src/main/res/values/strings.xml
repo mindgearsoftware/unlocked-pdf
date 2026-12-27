@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- app_name comes from app.config.json via app/build.gradle (resValue) -->
+    <string name="package_name">com.mindgearsoftware.pdf</string>
+    <string name="custom_url_scheme">com.mindgearsoftware.pdf</string>
+</resources>

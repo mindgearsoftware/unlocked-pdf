@@ -1,0 +1,22 @@
+MindGear Unlocked
+Copyright (C) 2026 MindGear Software
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details. You should have received a copy of it along with this program (the file LICENSE). If not, see
+<https://www.gnu.org/licenses/>.
+
+Additional permission under GNU AGPL version 3 section 7
+
+If you modify this program, or any covered work, by linking or combining it with the Google Mobile Ads SDK, the
+Google User Messaging Platform SDK, the Google Play Billing Library or other Google Play services libraries (or a
+modified version of those libraries), containing parts covered by the terms of their own licence agreements, the
+licensors of this program grant you additional permission to convey the resulting work. Corresponding Source for a
+non-source form of such a combination shall not include the source code for the parts of those libraries used as
+well as that of the covered work.
+
+Third-party components and their licences are listed in THIRD_PARTY_LICENSES.md.
