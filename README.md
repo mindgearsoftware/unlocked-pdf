@@ -63,7 +63,7 @@ after `npm run build`.
 ## Support
 
 The tools are free. If they saved you a subscription, you can support the work on
-[Liberapay](https://liberapay.com/MindGear/donate).
+[Liberapay](https://liberapay.com/MindGear/donate) or GitHub Sponsors.
 
 ## License
 
