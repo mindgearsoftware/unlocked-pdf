@@ -1,0 +1,70 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "organisation",
+    "role": "owner",
+    "name": "MindGear Software (MindGear SRL)",
+    "email": "admin@mindgearsoftware.com",
+    "phone": "",
+    "description": "MindGear Software is a one-person software company in Romania. It builds and maintains MindGear Unlocked, a set of free tools that run entirely in the browser, starting with a PDF editor. The code is published under the AGPL-3.0-or-later.",
+    "webpageUrl": {
+      "url": "https://mindgearsoftware.com/",
+      "wellKnown": "https://mindgearsoftware.com/unlocked/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "mindgear-unlocked",
+      "name": "MindGear Unlocked (PDF Unlocked)",
+      "description": "A PDF editor that runs fully in the browser. Files are opened in a Web Worker on the user's device and are never uploaded; there is no account, no watermark and no tracking. It edits text in the document's own font and edits or replaces images, redacts for real (the blacked-out content is removed from the file), signs with the user's own .p12/.pfx certificate (PAdES, ETSI.CAdES.detached), rotates, reorders, extracts and deletes pages, merges PDFs, adds page numbers, fills forms and turns JPG/PNG images into a PDF. It can be installed as a PWA and works offline after the first visit. The interface is available in 11 languages: English, Romanian, Bulgarian, Czech, Slovak, Polish, Hungarian, Croatian, Slovenian, Serbian and Ukrainian. It is built and maintained by one person. An Android build is in progress and has not been released.",
+      "webpageUrl": {
+        "url": "https://mindgearsoftware.com/unlocked/",
+        "wellKnown": "https://mindgearsoftware.com/unlocked/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/mindgearsoftware/unlocked-pdf"
+      },
+      "licenses": ["spdx:AGPL-3.0-or-later"],
+      "tags": ["pdf", "pdf-editor", "privacy", "security", "cryptography", "productivity", "web-development", "offline", "accessibility", "localization"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "",
+        "description": "Bank transfer to MindGear SRL, Romania. Account details are sent by e-mail on request."
+      },
+      {
+        "guid": "liberapay",
+        "type": "payment-provider",
+        "address": "https://liberapay.com/MindGear/donate",
+        "description": "One-time or recurring donations through Liberapay."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintenance-2027",
+        "status": "active",
+        "name": "Maintenance, security and accessibility, 12 months",
+        "description": "Part-time work by the maintainer for one year: an external security review of the signing and redaction code and the fixes that follow, a public test set that checks redacted content cannot be recovered, keyboard and screen reader accessibility of the editor, local OCR for scanned PDFs, more interface languages reviewed by native speakers, and routine maintenance (dependency updates, bug reports, releases).",
+        "amount": 25000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "goodwill",
+        "status": "active",
+        "name": "Any amount",
+        "description": "Support the project with any amount.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["liberapay", "bank"]
+      }
+    ]
+  }
+}
